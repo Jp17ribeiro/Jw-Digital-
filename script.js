@@ -63,7 +63,8 @@ function setupProjectVideos() {
             video.src = videoPath;
 
             preview.classList.add('is-playing');
-            preview.replaceChildren(video);
+            preview.querySelector('.preview-play')?.remove();
+            preview.querySelector('video')?.replaceWith(video);
             video.play().catch(() => {});
         });
     });
