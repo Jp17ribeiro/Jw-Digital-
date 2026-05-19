@@ -7,8 +7,9 @@ let currentHeroSlide = 0;
 
 function createParticles() {
     if (!particleLayer) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    for (let index = 0; index < 44; index += 1) {
+    for (let index = 0; index < 24; index += 1) {
         const particle = document.createElement('span');
         particle.className = 'particle';
         particle.style.left = `${Math.random() * 100}%`;
@@ -35,6 +36,7 @@ function setupMenu() {
 
 function setupHeroCarousel() {
     if (heroSlides.length < 2) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     setInterval(() => {
         heroSlides[currentHeroSlide].classList.remove('is-active');
@@ -66,60 +68,10 @@ function animateCounters() {
 function setupAnimations() {
     const revealItems = document.querySelectorAll('.reveal');
 
-    if (window.gsap && window.ScrollTrigger) {
-        gsap.registerPlugin(ScrollTrigger);
-
-        gsap.to('.hero-bg', {
-            yPercent: 8,
-            ease: 'none',
-            scrollTrigger: {
-                trigger: '.hero',
-                start: 'top top',
-                end: 'bottom top',
-                scrub: true
-            }
-        });
-
-        revealItems.forEach((item) => {
-            gsap.to(item, {
-                opacity: 1,
-                y: 0,
-                duration: 0.9,
-                ease: 'power3.out',
-                scrollTrigger: {
-                    trigger: item,
-                    start: 'top 86%'
-                }
-            });
-        });
-
-        gsap.fromTo('.device-stack', {
-            rotateY: -6,
-            y: 20
-        }, {
-            rotateY: 6,
-            y: -12,
-            duration: 5,
-            repeat: -1,
-            yoyo: true,
-            ease: 'sine.inOut'
-        });
-
-        ScrollTrigger.create({
-            trigger: '.stats-grid',
-            start: 'top 82%',
-            once: true,
-            onEnter: animateCounters
-        });
-
-        return;
-    }
-
     const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
+            entry.target.classList.add('is-visible');
             observer.unobserve(entry.target);
         });
     }, { threshold: 0.12 });
