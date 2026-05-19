@@ -3,6 +3,7 @@ const menuToggle = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
 const counters = document.querySelectorAll('[data-count]');
 const heroSlides = document.querySelectorAll('.hero-image');
+const projectPreviews = document.querySelectorAll('.project-preview[data-video]');
 let currentHeroSlide = 0;
 
 function createParticles() {
@@ -43,6 +44,25 @@ function setupHeroCarousel() {
         currentHeroSlide = (currentHeroSlide + 1) % heroSlides.length;
         heroSlides[currentHeroSlide].classList.add('is-active');
     }, 4500);
+}
+
+function setupProjectVideos() {
+    projectPreviews.forEach((preview) => {
+        preview.addEventListener('click', () => {
+            const videoPath = preview.dataset.video;
+            if (!videoPath || preview.classList.contains('is-playing')) return;
+
+            const video = document.createElement('video');
+            video.controls = true;
+            video.playsInline = true;
+            video.preload = 'metadata';
+            video.src = videoPath;
+
+            preview.classList.add('is-playing');
+            preview.replaceChildren(video);
+            video.play().catch(() => {});
+        });
+    });
 }
 
 function animateCounters() {
@@ -92,4 +112,5 @@ function setupAnimations() {
 createParticles();
 setupMenu();
 setupHeroCarousel();
+setupProjectVideos();
 setupAnimations();
