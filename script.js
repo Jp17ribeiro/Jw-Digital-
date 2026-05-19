@@ -54,8 +54,12 @@ function setupProjectVideos() {
 
             const video = document.createElement('video');
             video.controls = true;
+            video.muted = true;
+            video.defaultMuted = true;
+            video.volume = 0;
             video.playsInline = true;
             video.preload = 'metadata';
+            video.setAttribute('muted', '');
             video.src = videoPath;
 
             preview.classList.add('is-playing');

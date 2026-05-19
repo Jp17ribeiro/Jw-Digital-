@@ -147,8 +147,11 @@ video {
 .footer-brand img {
     width: 58px;
     height: 58px;
-    object-fit: cover;
+    flex-shrink: 0;
+    padding: 4px;
+    object-fit: contain;
     border-radius: 16px;
+    background: #ffffff;
     box-shadow: 0 0 26px rgba(0, 229, 255, 0.22);
 }
 
